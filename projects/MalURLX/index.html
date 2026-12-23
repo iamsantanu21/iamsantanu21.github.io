@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MalURLX, a malicious link detector for Chrome</title>
+<meta name="description" content="Free Chrome extension that checks every link on a page for phishing, malware and defacement, and shows you where the dangerous ones are.">
+<link rel="canonical" href="https://iamsantanu21.github.io/projects/MalURLX/">
+<meta property="og:title" content="MalURLX, a malicious link detector for Chrome">
+<meta property="og:description" content="Checks every link on a page and shows you where the dangerous ones are. Runs on your own computer.">
+<meta property="og:image" content="https://iamsantanu21.github.io/projects/MalURLX/icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="malurlx.css">
+</head>
+<body class="mx">
+<div class="bg-fx"></div>
+<div class="fx-layer"><div class="blob a"></div><div class="blob b"></div></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="../../index.html#home" class="brand"><span class="dot"></span>Santanu</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../../index.html">Home</a>
+      <a href="../../index.html#about">About</a>
+      <a href="../../publications.html">Publications</a>
+      <a href="../../projects.html" class="active">Projects</a>
+      <a href="../../education.html">Education</a>
+      <a href="../../activities.html">Activities</a>
+      <a href="../../index.html#skills">Skills</a>
+      <a href="../../gallery.html">Gallery</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+        <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="mx-hero">
+  <div>
+    <a class="back-link" href="../../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to projects</a>
+    <h1>See which links are dangerous before you click</h1>
+    <p class="lead">MalURLX is a free Chrome extension. Click its icon and it checks every link on the page for phishing, malware and defacement, then takes you to the dangerous ones, one by one.</p>
+    <div class="mx-actions">
+      <a class="btn btn-primary" href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Chrome</a>
+      <a class="btn btn-ghost" href="https://github.com/iamsantanu21/MalURLX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>View on GitHub</a>
+    </div>
+    <p class="mx-note">ZIP file, 9 MB. No account needed. <a href="#install">How to install it</a></p>
+  </div>
+
+  <div class="demo" id="demo">
+    <div class="sheet" id="sheet" tabindex="0" aria-label="Sample web page">
+      <h2>Notes from the city</h2>
+      <p>The <a>public library</a> opens late this season, and the annual report on river water is out. Residents can read the <a>local news</a> or visit the market on Friday.</p>
+      <p>Your parcel could not be delivered. Please <a data-kind="Phishing" data-host="parcel-verify.example">confirm your address</a> within 24 hours to avoid extra charges.</p>
+      <p>Schools across the district have started a new reading programme. Teachers share their <a>lesson plans</a> and <a>study notes</a> every week.</p>
+      <p>The village market grew again this year. A <a>simple guide</a> for new sellers is free at the town office.</p>
+      <p>To watch the match, install the <a data-kind="Malware" data-host="free-player.example">free video player</a> and start again.</p>
+      <p>Trains run every twenty minutes at the weekend. Check the <a>timetable</a> before you travel.</p>
+      <p>Garden tips, photos and old maps are on the <a data-kind="Defacement" data-host="old-garden-club.example">garden club page</a>. The next meeting is on Sunday.</p>
+      <p>Send your own notes to the <a>editor</a> before the end of the month.</p>
+    </div>
+    <div class="pop" aria-label="MalURLX popup">
+      <div class="pop-top"><img src="icon.png" alt="" width="22" height="22"><b>MalURLX</b></div>
+      <div class="pop-sum" id="popSum" aria-live="polite">3 dangerous links</div>
+      <div class="pop-body"><div class="map" id="map" aria-hidden="true"></div><ol id="popList"></ol></div>
+      <div class="pop-foot"><button type="button" id="dPrev">Previous</button><button type="button" id="dNext" class="main">Show first link</button></div>
+    </div>
+    <p class="demo-cap">Try the buttons. This is a sample page with made-up links.</p>
+  </div>
+</section>
+
+<section class="section mx-check" id="check">
+  <div>
+    <h2 class="sec-title">Check a link now</h2>
+    <p class="sec-sub">Got a suspicious link in a message? Paste it here. Don't open it.</p>
+  </div>
+  <form id="checkForm" class="card" novalidate>
+    <label for="url">Link to check</label>
+    <div class="row"><input id="url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="https://"><button class="btn btn-primary" type="submit">Check link</button></div>
+    <p id="answer" role="status">The link is sent to the MalURLX server and is not opened.</p>
+  </form>
+</section>
+
+<section class="section" id="install">
+  <h2 class="sec-title">Install it in about a minute</h2>
+  <p class="sec-sub">MalURLX isn't on the Chrome Web Store yet, so Chrome needs these few steps.</p>
+  <ol class="steps">
+    <li><h3>Download</h3><p><a href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip">Get the ZIP file</a> and unzip it. You get a folder called <code>malurlx-extension</code>.</p></li>
+    <li><h3>Open the extensions page</h3><p>Type <code>chrome://extensions</code> in the address bar and turn on <b>Developer mode</b> at the top right.</p></li>
+    <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <code>malurlx-extension</code> folder. Keep the folder, because Chrome runs it from there.</p></li>
+    <li><h3>Pin and click</h3><p>Click the puzzle piece in the toolbar, pin MalURLX, then click its icon on any page.</p></li>
+  </ol>
+  <p class="mx-note">To update, remove the old version on the same page and load the new folder.</p>
+</section>
+
+<section class="section" id="how">
+  <h2 class="sec-title">How it decides</h2>
+  <p class="sec-sub">The model reads only the address of a link. It never opens the page behind it.</p>
+  <div class="how">
+    <div><h3>Pieces of text</h3><p>The address is cut into pieces of 2 to 6 characters. Four linear models score how much those pieces look like safe, phishing, malware or defaced addresses.</p></div>
+    <div><h3>Shape of the address</h3><p>32 measurements, such as length, number of dots and digits, how random it looks, and words like "login" or "verify".</p></div>
+    <div><h3>Final answer</h3><p>A LightGBM model combines both into one label. It runs inside the extension, or on the server if you choose that.</p></div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <h2 class="sec-title">How well it works</h2>
+  <p class="sec-sub">Tested on websites that were not used to train the model.</p>
+  <div class="card table"><table>
+    <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>New phishing links caught, October to December 2026</td><td>89.3%</td></tr>
+      <tr><td>Malware links caught</td><td>94.7%</td></tr>
+      <tr><td>Safe links on normal pages wrongly marked</td><td>3.0%</td></tr>
+      <tr><td>Journal and university links wrongly marked</td><td>4.6%</td></tr>
+      <tr><td>Time to scan a page with 400 links</td><td>0.4 seconds</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mx-note">So it misses about 1 in 9 new phishing links, and sometimes marks a safe one. Use it as extra help, not as your only protection.</p>
+</section>
+
+<section class="section" id="privacy">
+  <h2 class="sec-title">Privacy</h2>
+  <div class="prose">
+    <p><b>By default, nothing leaves your computer.</b> The extension checks links on your own machine, and only on the page where you click its icon.</p>
+    <p>If you choose <b>Server</b> in the settings, or use the box on this page, the links are sent to the MalURLX server, which is hosted on Render. Addresses can contain personal information, such as search terms, and may appear in the server's technical logs. MalURLX does not keep a separate database of them, and they are not sold.</p>
+    <p>It never sends page text, passwords or form contents, and it doesn't ask for your name or an account.</p>
+    <p>Questions or problems? <a href="https://github.com/iamsantanu21/MalURLX/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+  </div>
+  <p class="mx-note credit">A research project by Santanu Mondal, Ankit Kumar and Amarjeet Paswan, Department of Computer Science, Pondicherry University.</p>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="fsoc">
+    <a href="https://github.com/iamsantanu21" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg></a>
+    <a href="https://www.linkedin.com/in/iamsantanu21/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.3a1.7 1.7 0 110-3.5 1.7 1.7 0 010 3.5zM19 19h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3v-9h2.9v1.2h.04a3.2 3.2 0 012.9-1.6c3 0 3.6 2 3.6 4.6z"/></svg></a>
+    <a href="https://scholar.google.com/citations?user=8stzW6gAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v3.2c0 1.7 3.1 3.6 7 3.6s7-1.9 7-3.6v-3.2l-7 3.8z"/></svg></a>
+    <a href="https://orcid.org/0009-0001-6243-1709" target="_blank" rel="noopener" aria-label="ORCID"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zM7.4 18H5.6V8.1h1.8V18zM6.5 6.8a1.05 1.05 0 110-2.1 1.05 1.05 0 010 2.1zM18.4 13.4c0 2.8-1.8 4.6-4.6 4.6H9.9V8.1h3.9c2.8 0 4.6 1.8 4.6 5.3zm-1.9 0c0-2.5-1.2-3.6-3-3.6h-1.8v6.5h1.8c1.6 0 3-1 3-2.9z"/></svg></a>
+  </div>
+  <div>© <span id="year"></span> Santanu Mondal</div>
+</footer>
+
+<script src="../../app.js"></script>
+<script src="malurlx.js"></script>
+</body>
+</html>
