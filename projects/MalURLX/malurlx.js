@@ -86,3 +86,9 @@
     button.disabled = false;
   });
 })();
+
+// Show the version that the download on GitHub has now
+fetch("https://raw.githubusercontent.com/iamsantanu21/MalURLX/main/extension/manifest.json")
+  .then((r) => r.json())
+  .then((m) => { if (/^[\d.]+$/.test(m.version)) document.getElementById("version").textContent = m.version; })
+  .catch(() => {}); // the number written in the page stays
