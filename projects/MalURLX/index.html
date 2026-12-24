@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#1d2b3e">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="malurlx.css?v=2">
+<link rel="stylesheet" href="malurlx.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -38,7 +38,7 @@
       <a class="btn main" href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download extension</a>
       <a class="btn" href="https://github.com/iamsantanu21/MalURLX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>View on GitHub</a>
     </div>
-    <p class="note">Version <span id="version">2.5.2</span>. For Chrome, Edge, Brave, Opera and Vivaldi. ZIP file, 12 MB. <a href="#install">How to install it</a></p>
+    <p class="note">Version <span id="version">2.5.3</span>. Works in <a href="#browsers">Chrome, Edge, Brave, Opera and Vivaldi</a>. ZIP file, 12 MB. <a href="#install">How to install it</a></p>
   </div>
 
   <div class="demo" id="demo">
@@ -84,7 +84,19 @@
     <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <code>malurlx-extension</code> folder. Keep the folder, because the browser runs it from there.</p></li>
     <li><h3>Pin and click</h3><p>Click the puzzle piece in the toolbar, pin MalURLX, then click its icon on any page.</p></li>
   </ol>
-  <p class="note">The steps are for Chrome. In Edge open <code>edge://extensions</code>, in Brave <code>brave://extensions</code>, in Opera <code>opera://extensions</code> and in Vivaldi <code>vivaldi://extensions</code>; the rest is nearly the same. Firefox and Safari are not supported yet.</p>
+  <h3 class="sub" id="browsers">Supported browsers</h3>
+  <div class="card table"><table>
+    <thead><tr><th scope="col">Browser</th><th scope="col">Extensions page</th><th scope="col">Support</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome</td><td><code>chrome://extensions</code></td><td class="yes">Yes, tested</td></tr>
+      <tr><td>Microsoft Edge</td><td><code>edge://extensions</code></td><td class="yes">Should work</td></tr>
+      <tr><td>Brave</td><td><code>brave://extensions</code></td><td class="yes">Should work</td></tr>
+      <tr><td>Opera</td><td><code>opera://extensions</code></td><td class="yes">Should work</td></tr>
+      <tr><td>Vivaldi</td><td><code>vivaldi://extensions</code></td><td class="yes">Should work</td></tr>
+      <tr><td>Firefox, Safari</td><td>None</td><td>Not yet</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Edge, Brave, Opera and Vivaldi use the same engine as Chrome (version 110 or newer is needed). We test in Chrome, so please <a href="https://github.com/iamsantanu21/MalURLX/issues" target="_blank" rel="noopener">tell us</a> if something looks wrong in another one. Phones are not supported.</p>
   <p class="note">To update, remove the old version on the same page and load the new folder. The version number is shown next to the name MalURLX in <code>chrome://extensions</code>.</p>
 </section>
 

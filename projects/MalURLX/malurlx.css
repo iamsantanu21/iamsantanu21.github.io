@@ -106,3 +106,8 @@ footer p:first-child{max-width:38em}footer b,footer a{color:#fff}footer p+p a+a{
 @media(max-width:560px){.steps{grid-template-columns:1fr}.row{flex-direction:column}.check form{padding:20px}
   .sheet{height:250px;padding:22px 20px 50px}.pop{position:relative;right:0;top:0;width:calc(100% - 24px);margin:-22px auto 0}.demo{padding:0}.demo-cap{position:static;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sub{margin:44px 0 8px;font-size:1.35rem;font-weight:650;scroll-margin-top:90px}
+#install td.yes{color:var(--safe);font-weight:600}
+#install .steps+.sub{border-top:0}
+@media(max-width:560px){#install table{font-size:.95rem}#install td code{font-size:.72em;white-space:nowrap}#install th,#install td{padding:12px 8px 12px 0}}
