@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MalURLX, a malicious link detector for Chrome</title>
-<meta name="description" content="Free Chrome extension that checks every link on a page for phishing, malware and defacement, and shows you where the dangerous ones are.">
+<title>MalURLX, a malicious link detector for your browser</title>
+<meta name="description" content="Free browser extension for Chrome, Edge and Brave that checks every link on a page for phishing, malware and defacement, and shows you where the dangerous ones are.">
 <link rel="canonical" href="https://iamsantanu21.github.io/projects/MalURLX/">
-<meta property="og:title" content="MalURLX, a malicious link detector for Chrome">
+<meta property="og:title" content="MalURLX, a malicious link detector for your browser">
 <meta property="og:description" content="Checks every link on a page and shows you where the dangerous ones are. Runs on your own computer.">
 <meta property="og:image" content="https://iamsantanu21.github.io/projects/MalURLX/icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -33,12 +33,12 @@
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1>See which links are dangerous before you click</h1>
-    <p class="lead">MalURLX is a free Chrome extension. Click its icon and it checks every link on the page for phishing, malware and defacement, then takes you to the dangerous ones, one by one.</p>
+    <p class="lead">MalURLX is a free browser extension. Click its icon and it checks every link on the page for phishing, malware and defacement, then takes you to the dangerous ones, one by one.</p>
     <div class="actions">
-      <a class="btn main" href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Chrome</a>
+      <a class="btn main" href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download extension</a>
       <a class="btn" href="https://github.com/iamsantanu21/MalURLX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.4-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.2.7.8.6A12 12 0 0012 .3"/></svg>View on GitHub</a>
     </div>
-    <p class="note">Version <span id="version">2.5.2</span>. ZIP file, 12 MB. No account needed. <a href="#install">How to install it</a></p>
+    <p class="note">Version <span id="version">2.5.2</span>. For Chrome, Edge, Brave, Opera and Vivaldi. ZIP file, 12 MB. <a href="#install">How to install it</a></p>
   </div>
 
   <div class="demo" id="demo">
@@ -77,13 +77,14 @@
 
 <section class="section" id="install">
   <h2 class="sec-title">Install it in about a minute</h2>
-  <p class="sec-sub">MalURLX isn't on the Chrome Web Store yet, so Chrome needs these few steps.</p>
+  <p class="sec-sub">MalURLX isn't in the browser stores yet, so it needs these few steps.</p>
   <ol class="steps">
     <li><h3>Download</h3><p><a href="https://github.com/iamsantanu21/MalURLX/raw/main/downloads/malurlx-extension.zip">Get the ZIP file</a> and unzip it. You get a folder called <code>malurlx-extension</code>.</p></li>
     <li><h3>Open the extensions page</h3><p>Type <code>chrome://extensions</code> in the address bar and turn on <b>Developer mode</b> at the top right.</p></li>
-    <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <code>malurlx-extension</code> folder. Keep the folder, because Chrome runs it from there.</p></li>
+    <li><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <code>malurlx-extension</code> folder. Keep the folder, because the browser runs it from there.</p></li>
     <li><h3>Pin and click</h3><p>Click the puzzle piece in the toolbar, pin MalURLX, then click its icon on any page.</p></li>
   </ol>
+  <p class="note">The steps are for Chrome. In Edge open <code>edge://extensions</code>, in Brave <code>brave://extensions</code>, in Opera <code>opera://extensions</code> and in Vivaldi <code>vivaldi://extensions</code>; the rest is nearly the same. Firefox and Safari are not supported yet.</p>
   <p class="note">To update, remove the old version on the same page and load the new folder. The version number is shown next to the name MalURLX in <code>chrome://extensions</code>.</p>
 </section>
 
